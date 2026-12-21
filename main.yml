@@ -1,0 +1,47 @@
+name: practition_workflow
+
+on:
+  branch:
+    - main
+  event:
+    - push
+
+jobs:
+  whateverJobName: # this is the jobID
+    name: # a name for the job to display on UI. 
+    needs: [] # AND # the name of a job that this job depends on
+           # by default starts anyway even it fails
+    runs-on: [ubuntu:latest, linux, self-hosted...] # what machine is actually 
+                                                    # executing this pipeline
+    timeout-minutes: # the ceiling of how much time this job can take
+
+    env: # env values
+      arbitraryKey1: arbitraryValue1 
+      arbitraryKey2: arbitraryValue2
+    
+    # conditioning the whole job
+    # can be via always() -> runs even if dependent jobs fail
+    # failure() when dependent jobs fail
+    # success(), the default, returns true if dependent jobs succeed.
+    if:
+    
+    # exposing something for the upper scope
+    # this is just exposure, wether exists or not is a different thing
+    # this is good for small sized stuff like names and text, for big stuff use artifacts
+    # it's key: value based
+    # you MUST write it into the special #GITHUB_OUTPUT file in a step
+    # the job using the output MUST declare need for this job
+    # and can access the needed job's exposed output via
+    # needs.jobID.outputs
+    outputs:
+      arbitraryKey1: <jobs | steps>.name...
+    
+    # once you mention this, every undeclared attr turn to none.
+    permissions:
+      # permissions regarding commits like reading code, modifying, pushing, changing tags.  
+      contents: <read | write | none>
+      # permissions for PRs
+      pull_requests: <read | write | none>
+      # explained in bullet-list
+      id-token: write 
+      
