@@ -32,3 +32,11 @@ jobs:
         steps:
             - name: big yahu deploys goyim
               run: echo ${{ needs.hookMeUp.outputs.broadcastedFrames }}
+    
+    reporToBigYahu:
+        name: is big yhau satisfied?
+        runs-on: ubuntu-latest
+        needs: [benjaminNetanyahuDeployGoyim, hookMeUp]
+        steps:
+            - name: bringUpBigYahuReport
+              run: echo ${{ inputs }}
