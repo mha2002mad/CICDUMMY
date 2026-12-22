@@ -15,6 +15,10 @@ jobs:
                                                     # executing this pipeline
     timeout-minutes: # the ceiling of how much time this job can take
 
+    # difference is that these are masked on logs and encrypted.
+    secrets:
+      secret1: somevalue
+
     env: # env values
       arbitraryKey1: arbitraryValue1 
       arbitraryKey2: arbitraryValue2
@@ -33,6 +37,7 @@ jobs:
     # the job using the output MUST declare need for this job
     # and can access the needed job's exposed output via
     # needs.jobID.outputs
+    # doesn't accept objects, only key-value pairs.
     outputs:
       arbitraryKey1: <jobs | steps>.name...
     
@@ -53,3 +58,10 @@ jobs:
 											    # max means not 1, but upto 100.
       group<string>: # a name for the instances originated from this pipeline
 								     # so runner can tell instances apart.
+    # the sequence of stuff the the job should do
+    steps:
+      - name: # an arbitrary name
+        id: unique identifier for this step
+        run: # injects what you write here into the runner's shell
+        env: #env vars
+          key: val
