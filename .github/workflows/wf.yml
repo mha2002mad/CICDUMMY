@@ -39,12 +39,5 @@ jobs:
         name: githubEevent
         steps:
             - id: a1
-              run: echo ${{ github.event }}
-              
-    githubEevent1:
-        runs-on: ubuntu-latest
-        name: githubEevent
-        steps:
-            - id: a1
-              run: echo ${{ github.workflow }}
+              run: echo ${{ toJson(github) }}
               
