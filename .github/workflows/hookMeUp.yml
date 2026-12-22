@@ -8,15 +8,14 @@ on:
                 type: string
                 default: var
         outputs: 
-            output: 
-                value: ${{ jobs.hookMeUp.outputs }}
-
+            OTP:
+                value: ${{ jobs.hookMeUp.outputs.OTP }}
 jobs:
     hookMeUp:
         name: nateHiggers
         runs-on: ubuntu-latest
         outputs:
-            broadcastedFrames: ${{ steps.goo.outputs.broadcastedFrames }}
+            OTP: ${{ steps.goo.outputs[inputs.varName] }}
         steps:
             - id: goo
-              run: echo "${{inputs.varName}}=goonNIGGAgoon" >> "$GITHUB_OUTPUT"
+              run: echo "${{inputs.varName}}=smethign" >> "$GITHUB_OUTPUT"

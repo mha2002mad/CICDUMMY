@@ -25,7 +25,7 @@ jobs:
         needs: hookMeUp
         steps:
             - name: big yahu deploys goyim
-              run: echo ${{ needs.hookMeUp.outputs.output }}
+              run: echo ${{ needs.hookMeUp.outputs.OTP }}
     
     reporToBigYahu:
         name: is big yhau satisfied?
