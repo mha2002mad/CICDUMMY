@@ -2,7 +2,7 @@ name: workflow-experimental
 
 on:
     push:
-        branches: ['*']
+        branches: ['master']
     workflow_dispatch:
         inputs:
             bigYahuOnOffloading:
@@ -16,22 +16,16 @@ on:
                 default: keepOnCPU
 jobs:
     hookMeUp:
-        name: hook me up
-        runs-on: ubuntu-latest
-        outputs:
-            broadcastedFrames: ${{ steps.goo.outputs.broadcastedFrames }}
-        steps:
-            - name: goon
-              id: goo
-              run: echo "broadcastedFrames=heGoonedUntilHediedWhatALegent" >> "$GITHUB_OUTPUT"
-        
+        uses: './.github/workflows/hookMeUp.yml'
+        with:
+            varName: bro
     benjaminNetanyahuDeployGoyim:
         name: big yahu reportedly is trying to deploy goyim in the west and stage long term collapse of western civilisation
         runs-on: ubuntu-latest # on-premise in israeli, super computer running on fent
         needs: hookMeUp
         steps:
             - name: big yahu deploys goyim
-              run: echo ${{ needs.hookMeUp.outputs.broadcastedFrames }}
+              run: echo ${{ needs.hookMeUp.outputs.output }}
     
     reporToBigYahu:
         name: is big yhau satisfied?
