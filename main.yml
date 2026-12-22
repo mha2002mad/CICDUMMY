@@ -7,10 +7,10 @@ on:
     - push
 
 jobs:
-  whateverJobName: # this is the jobID
+  whateverJobID: # this is the jobID
     name: # a name for the job to display on UI. 
     needs: [] # AND # the name of a job that this job depends on
-           # by default starts anyway even it fails
+              # by default starts anyway even it fails
     runs-on: [ubuntu:latest, linux, self-hosted...] # what machine is actually 
                                                     # executing this pipeline
     timeout-minutes: # the ceiling of how much time this job can take
@@ -29,7 +29,7 @@ jobs:
     # this is just exposure, wether exists or not is a different thing
     # this is good for small sized stuff like names and text, for big stuff use artifacts
     # it's key: value based
-    # you MUST write it into the special #GITHUB_OUTPUT file in a step
+    # you MUST write it into the special #GITHUB_OUTPUT file in a step in "<varname>=<value>" format
     # the job using the output MUST declare need for this job
     # and can access the needed job's exposed output via
     # needs.jobID.outputs
@@ -45,3 +45,11 @@ jobs:
       # explained in bullet-list
       id-token: write 
       
+    concurrency:
+      cancel-on-progress<bool>: # on a running process when a new one arrives
+													    # should the old one get cancelled or finish
+      queue: single | max # single means only 1 instance will be held idle until
+											    # and during that, upcoming ones will be aborted.
+											    # max means not 1, but upto 100.
+      group<string>: # a name for the instances originated from this pipeline
+								     # so runner can tell instances apart.

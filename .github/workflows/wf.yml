@@ -3,7 +3,17 @@ name: workflow-experimental
 on:
     push:
         branches: ['*']
-
+    workflow_dispatch:
+        inputs:
+            bigYahuOnOffloading:
+                type: choice
+                options:
+                    - offloadToHardware
+                    - keepOnCPU
+                    - hybrid
+                required: true
+                description: should big yahu activate his superpowers?
+                default: keepOnCPU
 jobs:
     hookMeUp:
         name: hook me up
