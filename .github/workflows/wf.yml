@@ -15,29 +15,24 @@ on:
                 description: should big yahu activate his superpowers?
                 default: keepOnCPU
 jobs:
-    # hookMeUp:
-    #     uses: './.github/workflows/hookMeUp.yml'
-    #     with:
-    #         varName: bro
-    # benjaminNetanyahuDeployGoyim:
-    #     name: big yahu reportedly is trying to deploy goyim in the west and stage long term collapse of western civilisation
-    #     runs-on: ubuntu-latest # on-premise in israeli, super computer running on fent
-    #     needs: hookMeUp
-    #     steps:
-    #         - name: big yahu deploys goyim
-    # #           run: echo ${{ needs.hookMeUp.outputs.OTP }}
-    
-    # reporToBigYahu:
-    #     name: is big yhau satisfied?
-    #     runs-on: ubuntu-latest
-    #     needs: [benjaminNetanyahuDeployGoyim, hookMeUp]
-    #     steps:
-    #         - name: bringUpBigYahuReport
-    #           run: echo ${{ github.event }} \
-    githubEevent:
-        runs-on: ubuntu-latest
-        name: githubEevent
+    hookMeUp:
+        uses: './.github/workflows/hookMeUp.yml'
+        with:
+            varName: bro
+    benjaminNetanyahuDeployGoyim:
+        name: big yahu reportedly is trying to deploy goyim in the west and stage long term collapse of western civilisation
+        runs-on: self-hosted # on-premise in israeli, super computer running on fent
+        needs: hookMeUp
         steps:
-            - id: a1
-              run: echo ${{ toJson(github) }}
+            - name: big yahu deploys goyim
+              run: echo ${{ needs.hookMeUp.outputs.OTP }}
+    
+    reporToBigYahu:
+        if: ${{ success() }}
+        name: is big yhau satisfied?
+        runs-on: self-hosted
+        needs: [benjaminNetanyahuDeployGoyim, hookMeUp]
+        steps:
+            - name: bringUpBigYahuReport
+              run: echo ${{ github.event }}
               
